@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Saturday</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .quick-action {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quick-action:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .qa-icon { font-size: 26px; margin-bottom: 6px; }
+    .qa-label { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+    .announcement-card {
+      background: linear-gradient(135deg, rgba(0,230,118,0.08), rgba(0,180,216,0.06));
+      border: 1px solid rgba(0,230,118,0.2);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+    }
+    .ann-icon { font-size: 22px; flex-shrink: 0; }
+    .ann-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .ann-text { font-size: 12px; color: var(--text-secondary); }
+    .earn-card {
+      background: linear-gradient(135deg, rgba(255,184,0,0.15), rgba(255,184,0,0.05));
+      border: 1px solid rgba(255,184,0,0.3);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .earn-card::before {
+      content: '💰';
+      position: absolute;
+      font-size: 100px;
+      right: -20px;
+      bottom: -20px;
+      opacity: 0.06;
+    }
+    .earn-label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+    .earn-amount { font-size: 40px; font-weight: 800; color: var(--gold); font-family: 'Syne', sans-serif; margin: 8px 0; }
+    .earn-sub { font-size: 12px; color: var(--text-secondary); }
+    .active-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,230,118,0.12);
+      border: 1px solid rgba(0,230,118,0.3);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 10px;
+    }
+    .inactive-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,71,87,0.12);
+      border: 1px solid rgba(255,71,87,0.3);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <a href="home.html"> Home </a>
+  <a href="activate.html"> activate </a>
+  <a href="about.html"> about </a>
+  <a href="history.html"> history </a>
+  <a href="profile.html"> profile </a>
+  <a href="team.html"> team </a>
+  <a href="tex.html"> tex </a>
+  <a href="withdraw.html"> withdraw </a>
+  <a href="admin.html"> admin </a>
+  <a href="help.html"> Help </a>
+  <a href="vip.html"> vip </a>
+   
+  <script src="layout.js"></script>
+  <script>injectLayout({ activePage: 'home' });</script>
+
+  <main class="page-wrapper">
+    <div class="container">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner fade-in">
+        <div class="welcome-greeting">Welcome to Saturday! 🌟</div>
+        <p class="welcome-text">Your trusted halal earn money platform. Complete tasks & earn daily!</p>
+      </div>
+
+      <!-- Earn Balance Card -->
+      <div class="earn-card fade-in fade-in-delay-1">
+        <div class="earn-label">Total Balance</div>
+        <div class="earn-amount" id="balanceDisplay">৳0.00</div>
+        <div class="earn-sub">Available to withdraw (min ৳300)</div>
+        <div id="accountStatusBadge">
+          <span class="inactive-badge" onclick="window.location.href='pages/activate.html'">
+            🔴 Account Not Active — Tap to Activate
+          </span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid fade-in fade-in-delay-2">
+        <div class="stat-card gold">
+          <div class="stat-label">Earned Today</div>
+          <div class="stat-value" id="todayEarned">৳0</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Total Earned</div>
+          <div class="stat-value" id="totalEarned">৳0</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Team Size</div>
+          <div class="stat-value" id="teamCount">0</div>
+        </div>
+        <div class="stat-card" style="background:var(--bg-card);">
+          <div class="stat-label">VIP Level</div>
+          <div class="stat-value" id="vipLevel" style="color:var(--gold);">None</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-header fade-in">
+        <div class="section-title">Quick Actions</div>
+      </div>
+      <div class="quick-actions fade-in fade-in-delay-2">
+        <div class="quick-action" onclick="window.location.href='pages/tax.html'">
+          <div class="qa-icon">📝</div>
+          <div class="qa-label">Do Task</div>
+        </div>
+        <div class="quick-action" onclick="window.location.href='pages/withdraw.html'">
+          <div class="qa-icon">💸</div>
+          <div class="qa-label">Withdraw</div>
+        </div>
+        <div class="quick-action" onclick="window.location.href='pages/team.html'">
+          <div class="qa-icon">👥</div>
+          <div class="qa-label">Refer</div>
+        </div>
+        <div class="quick-action" onclick="window.location.href='pages/vip.html'">
+          <div class="qa-icon">👑</div>
+          <div class="qa-label">Get VIP</div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="section-header fade-in">
+        <div class="section-title">📢 Announcements</div>
+      </div>
+      <div id="announcements" class="fade-in fade-in-delay-3">
+        <div class="announcement-card">
+          <div class="ann-icon">🎉</div>
+          <div>
+            <div class="ann-title">Welcome to Saturday!</div>
+            <div class="ann-text">Activate your account to start earning money in a halal way. Complete daily tasks and earn rewards.</div>
+          </div>
+        </div>
+        <div class="announcement-card">
+          <div class="ann-icon">👑</div>
+          <div>
+            <div class="ann-title">Get VIP for More Earnings</div>
+            <div class="ann-text">Upgrade to VIP to unlock more daily tasks and higher income potential!</div>
+          </div>
+        </div>
+        <div class="announcement-card">
+          <div class="ann-icon">🔗</div>
+          <div>
+            <div class="ann-title">Refer & Earn Commission</div>
+            <div class="ann-text">Share your referral link and earn commission when your friends activate their accounts.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadUserAvatar();
+      // Load user dashboard data
+      try {
+        const data = await API.get('/user/dashboard');
+        document.getElementById('balanceDisplay').textContent = formatAmount(data.balance);
+        document.getElementById('todayEarned').textContent = formatAmount(data.todayEarned);
+        document.getElementById('totalEarned').textContent = formatAmount(data.totalEarned);
+        document.getElementById('teamCount').textContent = data.teamCount || 0;
+        document.getElementById('vipLevel').textContent = data.vipLevel ? `VIP${data.vipLevel}` : 'None';
+
+        // Account status badge
+        const badgeEl = document.getElementById('accountStatusBadge');
+        if (data.isActive) {
+          badgeEl.innerHTML = '<span class="active-badge">🟢 Account Active</span>';
+        } else if (data.activationPending) {
+          badgeEl.innerHTML = '<span class="inactive-badge" style="color:var(--gold);background:rgba(255,184,0,0.1);border-color:rgba(255,184,0,0.3)">⏳ Activation Pending (10-15 min)</span>';
+        }
+
+        // Update balance in header
+        const balBadge = document.querySelector('.balance-amount');
+        if (balBadge) balBadge.textContent = `৳${parseFloat(data.balance||0).toFixed(2)}`;
+        const userBalEl = document.querySelector('.user-balance');
+        if (userBalEl) userBalEl.textContent = formatAmount(data.balance);
+      } catch (err) {
+        console.log('Dashboard load error:', err.message);
+      }
+    });
+
+     
+  </script>
+</body>
+</html>

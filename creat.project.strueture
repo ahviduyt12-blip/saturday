@@ -1,0 +1,4 @@
+bash
+mkdir -p /home/claude/saturday/{frontend/{css,js,pages},backend/{routes,middleware,models},admin}
+Output
+exit code 0

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activate Account — Saturday</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .activate-hero {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+    .activate-icon { font-size: 70px; margin-bottom: 14px; }
+    .steps-list { margin-bottom: 24px; }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 14px; color: var(--text-secondary); padding-top: 6px; line-height: 1.6; }
+    .step-text strong { color: var(--text-primary); }
+    .send-to-box {
+      background: rgba(255,184,0,0.08);
+      border: 1.5px dashed rgba(255,184,0,0.5);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .send-to-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .send-to-number { font-size: 28px; font-weight: 800; color: var(--gold); font-family: 'Syne', sans-serif; margin: 8px 0; }
+    .send-to-amount { font-size: 16px; color: var(--text-secondary); }
+    .activation-note {
+      background: rgba(0,230,118,0.06);
+      border: 1px solid rgba(0,230,118,0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--green);
+      margin-top: 16px;
+      line-height: 1.6;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="home.html"> Home </a>
+  <a href="activate.html"> activate </a>
+  <a href="about.html"> about </a>
+  <a href="history.html"> history </a>
+  <a href="profile.html"> profile </a>
+  <a href="team.html"> team </a>
+  <a href="tex.html"> tex </a>
+  <a href="withdraw.html"> withdraw </a>
+  <a href="admin.html"> admin </a>
+  <a href="help.html"> Help </a>
+  <a href="vip.html"> vip </a>
+   
+  <script src="layout.js"></script>
+  <script>injectLayout({ activePage: 'home' });</script>
+
+  <main class="page-wrapper">
+    <div class="container">
+      <div class="page-title-bar">
+        <h1 class="page-title">✅ Account Activation</h1>
+        <p class="page-subtitle">Activate to start earning halal income</p>
+      </div>
+
+      <div class="activate-hero fade-in">
+        <div class="activate-icon">🔓</div>
+        <p style="font-size:14px;color:var(--text-secondary);">Activate your account once to unlock all earning features on Saturday.</p>
+      </div>
+
+      <!-- Send To Box -->
+      <div class="send-to-box fade-in">
+        <div class="send-to-label">Send Payment To</div>
+        <div class="send-to-number">01718158600</div>
+        <div class="send-to-amount">Amount: <strong style="color:var(--gold);">৳100</strong></div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">via bKash or Nagad</div>
+      </div>
+
+      <!-- Steps -->
+      <div class="card fade-in" style="margin-bottom:20px;">
+        <div style="font-size:15px;font-weight:700;margin-bottom:16px;">How to Activate</div>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">Send <strong>৳100</strong> to <strong>01718158600</strong> via bKash or Nagad</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Fill in the number you sent from and the <strong>Transaction ID</strong></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">Click Submit — Admin will activate your account within <strong>10–15 minutes</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="card fade-in">
+        <div style="font-size:15px;font-weight:700;margin-bottom:18px;">Submit Activation Request</div>
+
+        <div class="form-group">
+          <label class="form-label">Payment Method</label>
+          <div class="payment-methods" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0;">
+            <div class="payment-card" id="pm_bkash" onclick="selPM('bkash')">
+              <div class="payment-emoji">📱</div>
+              <div class="payment-name">bKash</div>
+            </div>
+            <div class="payment-card" id="pm_nagad" onclick="selPM('nagad')">
+              <div class="payment-emoji">💳</div>
+              <div class="payment-name">Nagad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Number Used to Send</label>
+          <div class="input-group">
+            <span class="input-icon">📱</span>
+            <input type="tel" class="form-control" id="senderNum" placeholder="01XXXXXXXXX" maxlength="11">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Transaction ID</label>
+          <div class="input-group">
+            <span class="input-icon">🔖</span>
+            <input type="text" class="form-control" id="txnId" placeholder="Enter transaction ID">
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="activateBtn" onclick="submitActivation()">
+          Submit Activation Request
+        </button>
+
+        <div class="activation-note" id="activationNote">
+          ✅ Your request has been submitted! Your account will be activated within 10–15 minutes.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="activation.js"></script>
+  <script src="admin.js"></script>
+  <script src="auth.js"></script>
+  <script src="db.js"></script>
+  <script src="jwt-auth.js"></script>
+  <script src="layout.js"></script>
+  <script src="tax.js"></script>
+  <script src="server.js"></script>
+  <script src="user.js"></script>
+    let selectedPM = null;
+    document.addEventListener('DOMContentLoaded', () => { loadUserAvatar(); checkStatus(); });
+
+    async function checkStatus() {
+      try {
+        const data = await API.get('/user/status');
+        if (data.isActive) {
+          document.querySelector('.card:last-of-type').innerHTML = `
+            <div style="text-align:center;padding:20px;">
+              <div style="font-size:48px;margin-bottom:12px;">🎉</div>
+              <div style="font-size:18px;font-weight:700;margin-bottom:8px;">Account is Active!</div>
+              <div style="font-size:14px;color:var(--text-secondary);">You can now earn money by completing daily tasks.</div>
+              <button class="btn btn-primary" style="margin-top:20px;" onclick="window.location.href='../home.html'">Go to Home</button>
+            </div>`;
+        } else if (data.activationPending) {
+          document.getElementById('activationNote').style.display = 'block';
+          document.getElementById('activateBtn').disabled = true;
+          document.getElementById('activateBtn').textContent = '⏳ Pending Activation';
+        }
+      } catch {}
+    }
+
+    function selPM(pm) {
+      selectedPM = pm;
+      document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById(`pm_${pm}`).classList.add('selected');
+    }
+
+    async function submitActivation() {
+      if (!selectedPM) return Toast.error('Please select payment method');
+      const sender = document.getElementById('senderNum').value.trim();
+      const txn = document.getElementById('txnId').value.trim();
+      if (!sender) return Toast.error('Please enter sender number');
+      if (!/^01[3-9]\d{8}$/.test(sender)) return Toast.error('Invalid phone number');
+      if (!txn) return Toast.error('Please enter transaction ID');
+
+      const btn = document.getElementById('activateBtn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Submitting...';
+      try {
+        await API.post('/activation/submit', { paymentMethod: selectedPM, senderNumber: sender, transactionId: txn });
+        document.getElementById('activationNote').style.display = 'block';
+        btn.textContent = '⏳ Pending Activation';
+        Toast.info('Request submitted! Admin will activate your account soon.');
+      } catch (err) {
+        Toast.error(err.message || 'Submission failed');
+        btn.disabled = false; btn.innerHTML = 'Submit Activation Request';
+      }
+    }
+  </script>
+</body>
+</html>
